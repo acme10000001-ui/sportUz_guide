@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportUz Guide — Каталог спортивных клубов и организаций Узбекистана</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              mint: '#10B981',
+              mintDark: '#059669',
+              mintLight: '#ECFDF5',
+              coral: '#F97316',
+              coralDark: '#EA580C',
+              coralLight: '#FFF7ED',
+              ink: '#1E293B',
+              muted: '#64748B',
+              surface: '#F8FAFC',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+    /* Кастомный скроллбар для списков */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    @keyframes pulseMarker {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.14); }
+    }
+    .marker-active {
+      animation: pulseMarker 1.6s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-brand-surface text-brand-ink">
+
+  <!-- Верхний рекламный слот Google AdSense (Top Leaderboard) -->
+  <div class="w-full bg-white border-b border-slate-200 py-2 px-3 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div id="ad-slot-top" class="rounded-xl border border-dashed border-slate-300 bg-slate-50/90 px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2 min-h-[68px]" data-ad-slot="top_leaderboard">
+        <div class="flex items-center gap-2.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-200 text-slate-600" data-i18n="adLabel">Реклама / Google AdSense</span>
+          <span class="text-xs sm:text-sm text-slate-600 font-medium" data-i18n="adTopText">Спортивное питание, экипировка и абонементы в Узбекистане — специальное предложение партнеров</span>
+        </div>
+        <button type="button" onclick="openAdGuideModal()" class="text-xs font-semibold text-brand-mintDark hover:text-brand-coralDark transition whitespace-nowrap">
+          <span data-i18n="adConfigureBtn">Настроить AdSense →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Навигационная шапка -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Логотип -->
+        <a href="#top" onclick="resetAllFilters(); return false;" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-mint to-brand-mintDark flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 6.5L17.5 17.5" />
+              <path d="M3 10l4-4 3 3-4 4-3-3z" />
+              <path d="M14 14l4-4 3 3-4 4-3-3z" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-lg sm:text-xl font-extrabold tracking-tight text-brand-ink">Sport<span class="text-brand-mintDark">Uz</span></span>
+              <span class="hidden md:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-brand-coralLight text-brand-coralDark border border-orange-200">UZ</span>
+            </div>
+            <p class="hidden sm:block text-[11px] text-brand-muted leading-none mt-0.5" data-i18n="brandSubtitle">Клубы, секции и федерации Узбекистана</p>
+          </div>
+        </a>
+
+        <!-- Навигация по разделам (десктоп) -->
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-medium">
+          <a href="#catalog-section" class="px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-mintLight hover:text-brand-mintDark transition" data-i18n="navCatalog">Каталог</a>
+          <a href="#map-section" class="px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-mintLight hover:text-brand-mintDark transition" data-i18n="navMap">Карта</a>
+          <button type="button" onclick="openAddClubModal()" class="px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-mintLight hover:text-brand-mintDark transition" data-i18n="navAddClub">+ Добавить клуб</button>
+          <button type="button" onclick="openDataManagerModal()" class="px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-mintLight hover:text-brand-mintDark transition flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-brand-mint"></span>
+            <span data-i18n="navDataManager">База и экспорт</span>
+          </button>
+        </nav>
+
+        <!-- Правая панель: Языки + Кнопки действий -->
+        <div class="flex items-center gap-2">
+          <!-- Переключатель языка RU / UZ / EN -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Language switcher">
+            <button type="button" data-lang-btn="ru" onclick="setLanguage('ru')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition bg-white text-brand-ink shadow-xs">RU</button>
+            <button type="button" data-lang-btn="uz" onclick="setLanguage('uz')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-brand-ink">UZ</button>
+            <button type="button" data-lang-btn="en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-brand-ink">EN</button>
+          </div>
+
+          <button type="button" onclick="openDataManagerModal()" class="lg:hidden p-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition" title="База и экспорт">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+            </svg>
+          </button>
+
+          <button type="button" onclick="openAddClubModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-coral hover:bg-brand-coralDark text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+            <span>+</span>
+            <span data-i18n="addClubBtn">Добавить клуб</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero-блок с быстрым поиском -->
+  <section id="top" class="bg-gradient-to-b from-white via-brand-mintLight/40 to-brand-surface border-b border-slate-200/80 pt-7 pb-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-mintLight border border-emerald-200 text-brand-mintDark text-xs font-semibold mb-3">
+            <span class="w-2 h-2 rounded-full bg-brand-mint"></span>
+            <span data-i18n="heroBadge">Единый каталог спорта в Узбекистане • Ташкент, Самарканд, Бухара, Фергана, Андижан, Наманган, Нукус</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-brand-ink tracking-tight leading-tight" data-i18n="heroTitle">
+            Найдите фитнес-клуб, бассейн, секцию кураш, бокса или стадион в Узбекистане
+          </h1>
+          <p class="mt-2.5 text-sm sm:text-base text-brand-muted max-w-2xl" data-i18n="heroSubtitle">
+            Актуальные адреса, ориентиры метро и районов, рейтинг, удобства, отзывы пользователей и интерактивная карта без внешних ключей API.
+          </p>
+
+          <!-- Строка поиска -->
+          <div class="mt-5 bg-white p-2 rounded-2xl border border-slate-200 shadow-md flex flex-col sm:flex-row gap-2">
+            <div class="relative flex-1">
+              <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+              </svg>
+              <input
+                id="searchInput"
+                type="text"
+                oninput="applyFilters()"
+                placeholder="Название клуба, вид спорта, район или метро..."
+                class="w-full pl-11 pr-4 py-2.5 rounded-xl text-sm text-brand-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-mint"
+              />
+            </div>
+            <select id="cityQuickSelect" onchange="syncCitySelect(this.value)" class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-mint">
+              <option value="all" data-i18n="allCities">Все города РУз</option>
+              <option value="Ташкент">Ташкент</option>
+              <option value="Самарканд">Самарканд</option>
+              <option value="Бухара">Бухара</option>
+              <option value="Фергана">Фергана</option>
+              <option value="Андижан">Андижан</option>
+              <option value="Наманган">Наманган</option>
+              <option value="Нукус">Нукус</option>
+            </select>
+            <button type="button" onclick="scrollToCatalog()" class="px-5 py-2.5 rounded-xl bg-brand-mint hover:bg-brand-mintDark text-white text-sm font-semibold shadow-sm transition shrink-0" data-i18n="searchBtn">
+              Найти
+            </button>
+          </div>
+        </div>
+
+        <!-- Карточка статуса автономной базы и монетизации -->
+        <div class="lg:col-span-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500" data-i18n="mapProviderStatusTitle">Режим каталога</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-mintLight text-brand-mintDark">100% Автономно</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="mapProviderDesc">
+              Каталог и интерактивная карта Узбекистана работают без ключей Яндекс Карт и 2GIS. Наполняйте базу вручную или через импорт JSON/CSV.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="openDataManagerModal()" class="flex-1 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition" data-i18n="insertApiKeysBtn">
+                Экспорт и импорт базы
+              </button>
+              <button type="button" onclick="openAdGuideModal()" class="px-3 py-2 rounded-xl bg-brand-coralLight hover:bg-orange-100 text-brand-coralDark border border-orange-200 text-xs font-semibold transition">
+                AdSense
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-center">
+              <div>
+                <div id="statTotalClubs" class="text-base font-extrabold text-brand-ink">0</div>
+                <div class="text-[11px] text-slate-500" data-i18n="statOrgs">Организаций</div>
+              </div>
+              <div>
+                <div class="text-base font-extrabold text-brand-mintDark">7</div>
+                <div class="text-[11px] text-slate-500" data-i18n="statRegions">Городов</div>
+              </div>
+              <div>
+                <div class="text-base font-extrabold text-brand-coralDark">RU/UZ/EN</div>
+                <div class="text-[11px] text-slate-500" data-i18n="statLangs">Языки</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Основной контент: Фильтры + Каталог + Боковая панель + Карта -->
+  <main id="catalog-section" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Быстрые фильтры по направлениям -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500" data-i18n="categoriesTitle">Направления спорта и организации</h2>
+        <button type="button" onclick="resetAllFilters()" class="text-xs font-semibold text-brand-coralDark hover:underline" data-i18n="resetFilters">Сбросить фильтры</button>
+      </div>
+      <div id="categoryChips" class="flex flex-wrap gap-2"></div>
+
+      <!-- Дополнительные фильтры -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-4 pt-4 border-t border-slate-100">
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1" data-i18n="filterCity">Город</label>
+          <select id="filterCity" onchange="syncCitySelect(this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-mint">
+            <option value="all" data-i18n="allCities">Все города РУз</option>
+            <option value="Ташкент">Ташкент</option>
+            <option value="Самарканд">Самарканд</option>
+            <option value="Бухара">Бухара</option>
+            <option value="Фергана">Фергана</option>
+            <option value="Андижан">Андижан</option>
+            <option value="Наманган">Наманган</option>
+            <option value="Нукус">Нукус</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1" data-i18n="filterDistrict">Район / Ориентир / Метро</label>
+          <input id="filterDistrict" type="text" oninput="applyFilters()" placeholder="Юнусабад, Чиланзар, Регистан..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-mint" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1" data-i18n="filterRating">Минимальный рейтинг</label>
+          <select id="filterRating" onchange="applyFilters()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-mint">
+            <option value="0" data-i18n="anyRating">Любой рейтинг</option>
+            <option value="4.5">4.5 ★ и выше</option>
+            <option value="4.7">4.7 ★ и выше</option>
+            <option value="4.9">4.9 ★ и выше</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1" data-i18n="filterPrice">Ценовой сегмент</label>
+          <select id="filterPrice" onchange="applyFilters()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-mint">
+            <option value="all" data-i18n="anyPrice">Любой сегмент</option>
+            <option value="budget" data-i18n="priceBudget">Доступный / Муниципальный</option>
+            <option value="mid" data-i18n="priceMid">Средний сегмент</option>
+            <option value="premium" data-i18n="pricePremium">Премиум / Арена</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col justify-end">
+          <div class="flex items-center gap-2 pt-1">
+            <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer select-none flex-1 justify-center hover:border-brand-mint transition">
+              <input id="filterPool" type="checkbox" onchange="applyFilters()" class="rounded text-brand-mint focus:ring-brand-mint" />
+              <span data-i18n="amenityPool">Бассейн</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer select-none flex-1 justify-center hover:border-brand-mint transition">
+              <input id="filterParking" type="checkbox" onchange="applyFilters()" class="rounded text-brand-mint focus:ring-brand-mint" />
+              <span data-i18n="amenityParking">Парковка</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Сетка: Левая колонка (Карточки клубов) + Правая колонка (Боковая панель + AdSense) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Каталог организаций -->
+      <div class="lg:col-span-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-brand-ink" data-i18n="catalogHeading">Спортивные клубы и организации</h2>
+            <p id="resultsCountText" class="text-xs sm:text-sm text-brand-muted"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-medium text-slate-500" data-i18n="sortLabel">Сортировка:</label>
+            <select id="sortSelect" onchange="applyFilters()" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-mint">
+              <option value="rating" data-i18n="sortRating">По рейтингу</option>
+              <option value="reviews" data-i18n="sortReviews">По отзывам</option>
+              <option value="name" data-i18n="sortName">По названию (А–Я)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Контейнер карточек и встроенного нативного блока AdSense -->
+        <div id="clubsListContainer" class="space-y-4"></div>
+      </div>
+
+      <!-- Правая боковая колонка -->
+      <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-20">
+        <!-- Слот Google AdSense в боковой панели -->
+        <div id="ad-slot-sidebar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs" data-ad-slot="sidebar_rectangle">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-500" data-i18n="adLabel">Реклама / Google AdSense</span>
+            <button type="button" onclick="openAdGuideModal()" class="text-[11px] font-semibold text-brand-mintDark hover:underline">AdSense ID</button>
+          </div>
+          <div class="rounded-xl border border-dashed border-emerald-300 bg-gradient-to-br from-brand-mintLight/70 to-white p-4 text-center space-y-2">
+            <div class="w-10 h-10 mx-auto rounded-full bg-brand-mint/15 text-brand-mintDark flex items-center justify-center font-bold">UZ</div>
+            <div class="text-sm font-bold text-brand-ink" data-i18n="adSidebarTitle">Спортивные товары и секции рядом</div>
+            <p class="text-xs text-slate-600" data-i18n="adSidebarDesc">
+              Здесь отображается адаптивный блок Google AdSense (300×250 / fluid) с высокой кликабельностью по целевому запросу спорта в РУз.
+            </p>
+            <button type="button" onclick="openAdGuideModal()" class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-xl bg-brand-mint hover:bg-brand-mintDark text-white text-xs font-semibold transition" data-i18n="adSetupLink">
+              Подключить код AdSense
+            </button>
+          </div>
+        </div>
+
+        <!-- Быстрый виджет популярных направлений -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
+          <h3 class="text-sm font-bold text-brand-ink" data-i18n="popularSportsTitle">Популярные виды спорта в РУз</h3>
+          <div class="space-y-2 text-xs">
+            <button type="button" onclick="selectCategoryAndScroll('fitness')" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-brand-mintLight transition text-left">
+              <span class="font-semibold text-slate-700">🏋️ Фитнес и тренажерные залы</span>
+              <span class="text-brand-mintDark font-bold">TOP</span>
+            </button>
+            <button type="button" onclick="selectCategoryAndScroll('martial')" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-brand-mintLight transition text-left">
+              <span class="font-semibold text-slate-700">🥋 Кураш, бокс и единоборства</span>
+              <span class="text-brand-coralDark font-bold">UZ</span>
+            </button>
+            <button type="button" onclick="selectCategoryAndScroll('pool')" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-brand-mintLight transition text-left">
+              <span class="font-semibold text-slate-700">🏊 Бассейны и водный спорт</span>
+              <span class="text-brand-mintDark font-bold">AQUA</span>
+            </button>
+            <button type="button" onclick="selectCategoryAndScroll('stadiums')" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-brand-mintLight transition text-left">
+              <span class="font-semibold text-slate-700">🏟️ Стадионы и федерации</span>
+              <span class="text-slate-500 font-bold">PRO</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Интерактивная карта Узбекистана + Яндекс Карты / 2GIS -->
+    <section id="map-section" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-xs space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-brand-ink" data-i18n="mapSectionTitle">Карта спортивных организаций Узбекистана</h2>
+          <p id="mapSubtitleText" class="text-xs sm:text-sm text-brand-muted" data-i18n="mapSectionSubtitle">
+    <!-- Интерактивная карта Узбекистана -->
+    <section id="map-section" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-xs space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-brand-ink" data-i18n="mapSectionTitle">Карта спортивных организаций Узбекистана</h2>
+          <p id="mapSubtitleText" class="text-xs sm:text-sm text-brand-muted" data-i18n="mapSectionSubtitle">
+            Нажмите на метку клуба на карте, чтобы посмотреть информацию или открыть точку в картах.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-mintLight text-brand-mintDark border border-emerald-200">
+            Автономная схема РУз
+          </span>
+          <button type="button" onclick="openDataManagerModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 transition" data-i18n="keysBtn">
+            Экспорт / Импорт
+          </button>
+        </div>
+      </div>
+
+      <!-- Контейнер карты (адаптивный по высоте на мобильных и десктопе) -->
+      <div class="relative w-full h-[380px] sm:h-[460px] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
+        <!-- Встроенная интерактивная карта-схема Узбекистана -->
+        <div id="builtInMapCanvas" class="relative w-full h-full bg-gradient-to-br from-emerald-50 via-sky-50 to-amber-50 select-none overflow-hidden">
+          <!-- Декоративная сетка и контуры регионов -->
+          <svg class="w-full h-full" viewBox="0 0 1000 500" preserveAspectRatio="none">
+            <defs>
+              <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1" />
+              </pattern>
+            </defs>
+            <rect width="1000" height="500" fill="url(#mapGrid)" />
+            <!-- Стилизованный контур территории Узбекистана -->
+            <path
+              d="M 85 135 L 235 80 L 340 120 L 420 185 L 555 165 L 690 125 L 845 145 L 925 225 L 875 335 L 745 365 L 615 330 L 470 360 L 330 325 L 210 275 L 115 245 Z"
+              fill="rgba(16, 185, 129, 0.11)"
+              stroke="#10B981"
+              stroke-width="2.5"
+              stroke-dasharray="6 4"
+            />
+            <!-- Основные магистрали между городами -->
+            <line x1="210" y1="185" x2="435" y2="240" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 5" />
+            <line x1="780" y1="195" x2="615" y2="225" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 5" />
+            <line x1="615" y1="225" x2="435" y2="240" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 5" />
+            <line x1="780" y1="195" x2="855" y2="170" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 5" />
+            <line x1="855" y1="170" x2="875" y2="240" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 5" />
+            <line x1="875" y1="240" x2="895" y2="300" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 5" />
+          </svg>
+
+          <!-- Подписи городов -->
+          <div class="hidden sm:block text-[11px] font-bold text-slate-500/80 uppercase tracking-wider pointer-events-none" style="position:absolute; left:18%; top:33%;">Нукус</div>
+          <div class="hidden sm:block text-[11px] font-bold text-slate-500/80 uppercase tracking-wider pointer-events-none" style="position:absolute; left:75%; top:31%;">Ташкент</div>
+          <div class="hidden sm:block text-[11px] font-bold text-slate-500/80 uppercase tracking-wider pointer-events-none" style="position:absolute; left:60%; top:47%;">Самарканд</div>
+          <div class="hidden sm:block text-[11px] font-bold text-slate-500/80 uppercase tracking-wider pointer-events-none" style="position:absolute; left:42%; top:50%;">Бухара</div>
+          <div class="hidden sm:block text-[11px] font-bold text-slate-500/80 uppercase tracking-wider pointer-events-none" style="position:absolute; left:85%; top:35%;">Наманган</div>
+          <div class="hidden sm:block text-[11px] font-bold text-slate-500/80 uppercase tracking-wider pointer-events-none" style="position:absolute; left:87%; top:49%;">Фергана</div>
+          <div class="hidden sm:block text-[11px] font-bold text-slate-500/80 uppercase tracking-wider pointer-events-none" style="position:absolute; left:89%; top:62%;">Андижан</div>
+
+          <!-- Контейнер меток клубов -->
+          <div id="mapMarkersLayer" class="absolute inset-0"></div>
+
+          <!-- Легенда и подсказка внизу карты -->
+          <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 bg-white/95 backdrop-blur px-3.5 py-2 rounded-xl border border-slate-200 shadow-sm text-xs">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
+                <span class="w-3 h-3 rounded-full bg-brand-mint inline-block"></span>
+                <span data-i18n="legendClub">Клуб / Секция</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
+                <span class="w-3 h-3 rounded-full bg-brand-coral inline-block"></span>
+                <span data-i18n="legendSelected">Выбранный объект</span>
+              </span>
+            </div>
+            <span id="mapSelectedClubSummary" class="font-semibold text-brand-ink"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Нижний рекламный слот Google AdSense (Footer Banner) -->
+    <div id="ad-slot-footer" class="bg-white rounded-2xl border border-dashed border-slate-300 p-4 flex flex-col sm:flex-row items-center justify-between gap-3" data-ad-slot="footer_banner">
+      <div class="flex items-center gap-3">
+        <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-200 text-slate-700 shrink-0" data-i18n="adLabel">Реклама / Google AdSense</span>
+        <p class="text-xs sm:text-sm text-slate-600" data-i18n="adFooterText">
+          Рекламный слот в нижней части каталога: идеально для адаптивных объявлений Google AdSense (display / multiplex).
+        </p>
+      </div>
+      <button type="button" onclick="openAdGuideModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition shrink-0" data-i18n="adConfigureBtn">
+        Настроить AdSense →
+      </button>
+    </div>
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer class="bg-white border-t border-slate-200 mt-8 py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="text-lg font-extrabold text-brand-ink">Sport<span class="text-brand-mintDark">Uz</span> Guide</div>
+        <p class="text-xs text-slate-500 mt-1 max-w-md" data-i18n="footerDesc">
+          Независимый каталог спортивных клубов, бассейнов, секций единоборств, стадионов и спортивных федераций Республики Узбекистан.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 text-xs font-semibold text-slate-600">
+        <button type="button" onclick="openAddClubModal()" class="hover:text-brand-mintDark transition" data-i18n="navAddClub">+ Добавить клуб</button>
+        <span>•</span>
+        <button type="button" onclick="openDataManagerModal()" class="hover:text-brand-mintDark transition" data-i18n="navDataManager">База и экспорт</button>
+        <span>•</span>
+        <button type="button" onclick="openAdGuideModal()" class="hover:text-brand-coralDark transition">Google AdSense</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно карточки клуба + отзывы + маршрут -->
+  <div id="clubModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto" onclick="closeModalOnBackdrop(event, 'clubModal')">
+    <div class="max-w-3xl mx-auto my-6 bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
+      <div id="clubModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Модальное окно добавления нового клуба -->
+  <div id="addClubModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto" onclick="closeModalOnBackdrop(event, 'addClubModal')">
+    <div class="max-w-xl mx-auto my-8 bg-white rounded-2xl border border-slate-200 shadow-2xl p-5 sm:p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-lg font-bold text-brand-ink" data-i18n="addClubModalTitle">Добавить спортивный клуб или секцию</h3>
+        <button type="button" onclick="closeModal('addClubModal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
+      </div>
+      <form id="addClubForm" onsubmit="handleAddClubSubmit(event)" class="mt-4 space-y-3.5 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="fieldClubName">Название организации *</label>
+          <input id="newClubName" type="text" required placeholder="Например: BeFit Tashkent или Samarkand Fight Club" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-mint" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="fieldCity">Город *</label>
+            <select id="newClubCity" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand-mint">
+              <option value="Ташкент">Ташкент</option>
+              <option value="Самарканд">Самарканд</option>
+              <option value="Бухара">Бухара</option>
+              <option value="Фергана">Фергана</option>
+              <option value="Андижан">Андижан</option>
+              <option value="Наманган">Наманган</option>
+              <option value="Нукус">Нукус</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="fieldCategory">Направление *</label>
+            <select id="newClubCategory" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand-mint">
+              <option value="fitness">Фитнес и тренажерный зал</option>
+              <option value="pool">Бассейн и водный спорт</option>
+              <option value="martial">Кураш, бокс и единоборства</option>
+              <option value="yoga">Йога, пилатес и танцы</option>
+              <option value="kids">Детские спортивные школы</option>
+              <option value="stadiums">Стадионы и федерации</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="fieldDistrict">Район / Метро / Ориентир *</label>
+            <input id="newClubDistrict" type="text" required placeholder="Мирабадский р-н, м. Ойбек" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-mint" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="fieldPhone">Телефон</label>
+            <input id="newClubPhone" type="text" placeholder="+998 90 123-45-67" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-mint" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="fieldAddress">Точный адрес *</label>
+          <input id="newClubAddress" type="text" required placeholder="ул. Нукусская, 73А" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-mint" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="fieldHours">Режим работы</label>
+            <input id="newClubHours" type="text" value="07:00 – 23:00" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-mint" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="filterPrice">Ценовой сегмент</label>
+            <select id="newClubPrice" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand-mint">
+              <option value="budget">Доступный / Муниципальный</option>
+              <option value="mid" selected>Средний сегмент</option>
+              <option value="premium">Премиум / Арена</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-4 pt-1">
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+            <input id="newClubPool" type="checkbox" class="rounded text-brand-mint" />
+            <span data-i18n="amenityPool">Есть бассейн</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+            <input id="newClubParking" type="checkbox" checked class="rounded text-brand-mint" />
+            <span data-i18n="amenityParking">Есть парковка</span>
+          </label>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="fieldDescription">Описание *</label>
+          <textarea id="newClubDesc" rows="3" required placeholder="Кратко опишите залы, тренеров, секции и условия..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-mint"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('addClubModal')" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50" data-i18n="cancelBtn">Отмена</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-brand-mint hover:bg-brand-mintDark text-white text-xs font-semibold shadow-sm" data-i18n="saveClubBtn">Сохранить в каталог</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно управления базой, экспорта и массового импорта -->
+  <div id="dataManagerModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto" onclick="closeModalOnBackdrop(event, 'dataManagerModal')">
+    <div class="max-w-2xl mx-auto my-8 bg-white rounded-2xl border border-slate-200 shadow-2xl p-5 sm:p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-lg font-bold text-brand-ink" data-i18n="dataModalTitle">Управление базой клубов: экспорт, импорт и шаблон</h3>
+        <button type="button" onclick="closeModal('dataManagerModal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 mt-3 leading-relaxed" data-i18n="dataModalDesc">
+        Никаких внешних API-ключей для работы или наполнения каталога не требуется. Вы можете выгрузить базу в JSON/CSV, загрузить готовый список организаций или вставить шаблон для массового добавления.
+      </p>
+
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button type="button" onclick="exportClubsJson()" class="px-3.5 py-2 rounded-xl bg-brand-mint hover:bg-brand-mintDark text-white text-xs font-semibold transition">
+          Скачать JSON
+        </button>
+        <button type="button" onclick="exportClubsCsv()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">
+          Скачать CSV
+        </button>
+        <button type="button" onclick="insertSampleBatchTemplate()" class="px-3.5 py-2 rounded-xl bg-brand-coralLight hover:bg-orange-100 text-brand-coralDark border border-orange-200 text-xs font-semibold transition">
+          Вставить шаблон новых клубов РУз
+        </button>
+        <button type="button" onclick="resetDefaultDatabase()" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-semibold transition">
+          Восстановить стартовую базу
+        </button>
+      </div>
+
+      <div class="mt-4">
+        <label class="block text-xs font-bold text-slate-700 mb-1">JSON-список организаций для импорта (добавляется к текущему каталогу)</label>
+        <textarea id="importJsonTextarea" rows="8" placeholder='[{"name":"Новый клуб Ташкент","city":"Ташкент","category":"fitness","district":"Яккасарайский р-н","address":"ул. Шота Руставели, 10","priceLabel":"от 400 000 сум / мес","rating":4.8,"hasPool":false,"hasParking":true,"tags":["Фитнес","Кардио"],"description":"Описание спортивного клуба"}]' class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-brand-mint"></textarea>
+      </div>
+
+      <div id="dataManagerStatus" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+
+      <div class="flex justify-end gap-2 pt-4 mt-4 border-t border-slate-100">
+        <button type="button" onclick="closeModal('dataManagerModal')" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50" data-i18n="cancelBtn">Закрыть</button>
+        <button type="button" onclick="importClubsFromTextarea()" class="px-5 py-2 rounded-xl bg-brand-mint hover:bg-brand-mintDark text-white text-xs font-semibold shadow-sm">
+          Импортировать организации
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно инструкции по монетизации Google AdSense -->
+  <div id="adGuideModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto" onclick="closeModalOnBackdrop(event, 'adGuideModal')">
+    <div class="max-w-2xl mx-auto my-8 bg-white rounded-2xl border border-slate-200 shadow-2xl p-5 sm:p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-lg font-bold text-brand-ink">Монетизация каталога через Google AdSense</h3>
+        <button type="button" onclick="closeModal('adGuideModal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
+      </div>
+      <div class="mt-4 space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <p>
+          В архитектуре каталога уже подготовлены три безопасных контейнера с пометкой рекламы и отступами, чтобы избежать случайных кликов пользователей:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>#ad-slot-top</strong> — верхний горизонтальный баннер под шапкой.</li>
+          <li><strong>#ad-slot-sidebar</strong> — блок в правой колонке (десктоп) / под лентой (мобильные).</li>
+          <li><strong>Нативная карточка в ленте каталога</strong> — вставляется после каждых 4 карточек клубов при наличии результатов.</li>
+          <li><strong>#ad-slot-footer</strong> — нижний блок перед подвалом сайта.</li>
+        </ul>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800">
+          &lt;!-- Вставьте ваш скрипт AdSense в &lt;head&gt; после одобрения сайта --&gt;<br/>
+          &lt;script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"&gt;&lt;/script&gt;
+        </div>
+        <p class="text-xs text-slate-500">
+          Совет для роста дохода в Узбекистане: добавляйте подробные описания секций, расписания, районы и полезные отзывы — поисковики и AdSense лучше оценивают каталоги с уникальным контентом на RU и UZ.
+        </p>
+      </div>
+      <div class="flex justify-end pt-4 mt-4 border-t border-slate-100">
+        <button type="button" onclick="closeModal('adGuideModal')" class="px-5 py-2 rounded-xl bg-brand-mint hover:bg-brand-mintDark text-white text-xs font-semibold">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Уведомление-тост вместо alert() -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 text-xs sm:text-sm font-medium flex items-center gap-2.5">
+    <span class="w-2.5 h-2.5 rounded-full bg-brand-mint shrink-0"></span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <script>
+    /**
+     * Ключи хранения данных в localStorage
+     */
+    const STORAGE_KEYS = {
+      CLUBS: 'sportuz_clubs_v2',
+      LANG: 'sportuz_lang_v1',
+    };
+
+    /**
+     * Переводы интерфейса (RU / UZ / EN)
+     */
+    const I18N = {
+      ru: {
+        adLabel: 'Реклама / Google AdSense',
+        adTopText: 'Спортивное питание, экипировка и абонементы в Узбекистане — специальное предложение партнеров',
+        adConfigureBtn: 'Настроить AdSense →',
+        brandSubtitle: 'Клубы, секции и федерации Узбекистана',
+        navCatalog: 'Каталог',
+        navMap: 'Карта',
+        navAddClub: '+ Добавить клуб',
+        navDataManager: 'База и экспорт',
+        addClubBtn: 'Добавить клуб',
+        heroBadge: 'Единый каталог спорта в Узбекистане • Ташкент, Самарканд, Бухара, Фергана, Андижан, Наманган, Нукус',
+        heroTitle: 'Найдите фитнес-клуб, бассейн, секцию кураш, бокса или стадион в Узбекистане',
+        heroSubtitle: 'Актуальные адреса, ориентиры метро и районов, рейтинг, удобства, отзывы пользователей и интерактивная карта без внешних ключей API.',
+        searchPlaceholder: 'Название клуба, вид спорта, район или метро...',
+        allCities: 'Все города РУз',
+        searchBtn: 'Найти',
+        mapProviderStatusTitle: 'Режим каталога',
+        mapProviderDesc: 'Каталог и интерактивная карта Узбекистана работают без ключей Яндекс Карт и 2GIS. Наполняйте базу вручную или через импорт JSON/CSV.',
+        insertApiKeysBtn: 'Экспорт и импорт базы',
+        statOrgs: 'Организаций',
+        statRegions: 'Городов',
+        statLangs: 'Языки',
+        categoriesTitle: 'Направления спорта и организации',
+        resetFilters: 'Сбросить фильтры',
+        filterCity: 'Город',
+        filterDistrict: 'Район / Ориентир / Метро',
+        filterRating: 'Минимальный рейтинг',
+        filterPrice: 'Ценовой сегмент',
+        anyRating: 'Любой рейтинг',
+        anyPrice: 'Любой сегмент',
+        priceBudget: 'Доступный / Муниципальный',
+        priceMid: 'Средний сегмент',
+        pricePremium: 'Премиум / Арена',
+        amenityPool: 'Бассейн',
+        amenityParking: 'Парковка',
+        catalogHeading: 'Спортивные клубы и организации',
+        sortLabel: 'Сортировка:',
+        sortRating: 'По рейтингу',
+        sortReviews: 'По отзывам',
+        sortName: 'По названию (А–Я)',
+        adSidebarTitle: 'Спортивные товары и секции рядом',
+        adSidebarDesc: 'Здесь отображается адаптивный блок Google AdSense (300×250 / fluid) с высокой кликабельностью по целевому запросу спорта в РУз.',
+        adSetupLink: 'Подключить код AdSense',
+        popularSportsTitle: 'Популярные виды спорта в РУз',
+        mapSectionTitle: 'Карта спортивных организаций Узбекистана',
+        mapSectionSubtitle: 'Нажмите на метку клуба на карте, чтобы посмотреть информацию или открыть точку в картах.',
+        keysBtn: 'Экспорт / Импорт',
+        legendClub: 'Клуб / Секция',
+        legendSelected: 'Выбранный объект',
+        adFooterText: 'Рекламный слот в нижней части каталога: идеально для адаптивных объявлений Google AdSense (display / multiplex).',
+        footerDesc: 'Независимый каталог спортивных клубов, бассейнов, секций единоборств, стадионов и спортивных федераций Республики Узбекистан.',
+        addClubModalTitle: 'Добавить спортивный клуб или секцию',
+        fieldClubName: 'Название организации *',
+        fieldCity: 'Город *',
+        fieldCategory: 'Направление *',
+        fieldDistrict: 'Район / Метро / Ориентир *',
+        fieldPhone: 'Телефон',
+        fieldAddress: 'Точный адрес *',
+        fieldHours: 'Режим работы',
+        fieldDescription: 'Описание *',
+        cancelBtn: 'Отмена',
+        saveClubBtn: 'Сохранить в каталог',
+        dataModalTitle: 'Управление базой клубов: экспорт, импорт и шаблон',
+        dataModalDesc: 'Никаких внешних API-ключей для работы или наполнения каталога не требуется. Вы можете выгрузить базу в JSON/CSV, загрузить готовый список организаций или вставить шаблон для массового добавления.',
+        routeBtn: 'Проложить маршрут',
+        detailsBtn: 'Подробнее и отзывы',
+        reviewsTitle: 'Отзывы посетителей',
+        addReviewTitle: 'Оставить отзыв',
+        reviewAuthorPlaceholder: 'Ваше имя',
+        reviewTextPlaceholder: 'Поделитесь впечатлением о зале, тренерах или бассейне...',
+        reviewSubmitBtn: 'Опубликовать отзыв',
+        noResultsTitle: 'Ничего не найдено по заданным фильтрам',
+        noResultsDesc: 'Попробуйте изменить поисковый запрос, выбрать другой город или сбросить фильтры.',
+        nativeAdTitle: 'Спонсорский блок / Google AdSense In-Feed',
+        nativeAdDesc: 'Нативное размещение в ленте каталога спортивных клубов Узбекистана.',
+      },
+      uz: {
+        adLabel: 'Reklama / Google AdSense',
+        adTopText: 'O‘zbekistondagi sport ozuqalari, anjomlar va abonementlar — hamkorlar maxsus taklifi',
+        adConfigureBtn: 'AdSense sozlash →',
+        brandSubtitle: 'O‘zbekiston sport klublari, seksiyalari va federatsiyalari',
+        navCatalog: 'Katalog',
+        navMap: 'Xarita',
+        navAddClub: '+ Klub qo‘shish',
+        navDataManager: 'Baza va eksport',
+        addClubBtn: 'Klub qo‘shish',
+        heroBadge: 'O‘zbekiston sport obyektlari katalogi • Toshkent, Samarqand, Buxoro, Farg‘ona, Andijon, Namangan, Nukus',
+        heroTitle: 'O‘zbekistondagi fitnes-klub, basseyn, kurash, boks seksiyasi yoki stadionni toping',
+        heroSubtitle: 'Aniq manzillar, metro va tuman mo‘ljallari, reyting, qulayliklar, sharhlar va tashqi API kalitlarsiz interaktiv xarita.',
+        searchPlaceholder: 'Klub nomi, sport turi, tuman yoki metro...',
+        allCities: 'Barcha shaharlar',
+        searchBtn: 'Izlash',
+        mapProviderStatusTitle: 'Katalog rejimi',
+        mapProviderDesc: 'Katalog va O‘zbekiston xaritasi tashqi API kalitlarsiz ishlaydi. Bazani qo‘lda yoki JSON/CSV import orqali to‘ldiring.',
+        insertApiKeysBtn: 'Eksport va import',
+        statOrgs: 'Tashkilotlar',
+        statRegions: 'Shaharlar',
+        statLangs: 'Tillar',
+        categoriesTitle: 'Sport yo‘nalishlari va tashkilotlar',
+        resetFilters: 'Filtrlarni tozalash',
+        filterCity: 'Shahar',
+        filterDistrict: 'Tuman / Mo‘ljal / Metro',
+        filterRating: 'Minimal reyting',
+        filterPrice: 'Narx segmenti',
+        anyRating: 'Istalgan reyting',
+        anyPrice: 'Istalgan segment',
+        priceBudget: 'Qulay / Davlat',
+        priceMid: 'O‘rta segment',
+        pricePremium: 'Premium / Arena',
+        amenityPool: 'Basseyn',
+        amenityParking: 'Avtoturargoh',
+        catalogHeading: 'Sport klublari va tashkilotlar',
+        sortLabel: 'Saralash:',
+        sortRating: 'Reyting bo‘yicha',
+        sortReviews: 'Sharhlar bo‘yicha',
+        sortName: 'Nomi bo‘yicha (A–Z)',
+        adSidebarTitle: 'Yaqin atrofdagi sport anjomlari va seksiyalar',
+        adSidebarDesc: 'Bu yerda O‘zbekistondagi sport auditoriyasiga moslashuvchan Google AdSense bloki joylashadi.',
+        adSetupLink: 'AdSense kodini ulash',
+        popularSportsTitle: 'O‘zbekistonda mashhur sport turlari',
+        mapSectionTitle: 'O‘zbekiston sport tashkilotlari xaritasi',
+        mapSectionSubtitle: 'Ma’lumot olish yoki marshrut tuzish uchun xaritadagi belgini bosing.',
+        keysBtn: 'Eksport / Import',
+        legendClub: 'Klub / Seksiya',
+        legendSelected: 'Tanlangan obyekt',
+        adFooterText: 'Katalog pastki qismidagi reklama bloki: Google AdSense (display / multiplex) uchun qulay joy.',
+        footerDesc: 'O‘zbekiston Respublikasidagi fitnes klublar, basseynlar, kurash va boks seksiyalari, stadionlar hamda federatsiyalar katalogi.',
+        addClubModalTitle: 'Yangi sport klubi yoki seksiya qo‘shish',
+        fieldClubName: 'Tashkilot nomi *',
+        fieldCity: 'Shahar *',
+        fieldCategory: 'Yo‘nalish *',
+        fieldDistrict: 'Tuman / Metro / Mo‘ljal *',
+        fieldPhone: 'Telefon',
+        fieldAddress: 'Aniq manzil *',
+        fieldHours: 'Ish vaqti',
+        fieldDescription: 'Tavsif *',
+        cancelBtn: 'Bekor qilish',
+        saveClubBtn: 'Katalogga saqlash',
+        dataModalTitle: 'Klublar bazasini boshqarish: eksport, import va shablon',
+        dataModalDesc: 'Ishlash yoki bazani to‘ldirish uchun tashqi API kalitlar kerak emas. Bazani JSON/CSV ko‘rinishida yuklab oling yoki tayyor ro‘yxatni kiriting.',
+        routeBtn: 'Marshrut tuzish',
+        detailsBtn: 'Batafsil va sharhlar',
+        reviewsTitle: 'Foydalanuvchi sharhlari',
+        addReviewTitle: 'Sharh qoldirish',
+        reviewAuthorPlaceholder: 'Ismingiz',
+        reviewTextPlaceholder: 'Zal, murabbiylar yoki basseyn haqida fikringiz...',
+        reviewSubmitBtn: 'Sharhni joylash',
+        noResultsTitle: 'Filtrlar bo‘yicha natija topilmadi',
+        noResultsDesc: 'Qidiruv so‘zini o‘zgartiring, boshqa shaharni tanlang yoki filtrlarni tozalang.',
+        nativeAdTitle: 'Homiy bloki / Google AdSense In-Feed',
+        nativeAdDesc: 'O‘zbekiston sport klublari katalogi lentasidagi reklama bloki.',
+      },
+      en: {
+        adLabel: 'Ad / Google AdSense',
+        adTopText: 'Sports nutrition, gear & memberships in Uzbekistan — partner highlights',
+        adConfigureBtn: 'Configure AdSense →',
+        brandSubtitle: 'Sports clubs, gyms, sections & federations in Uzbekistan',
+        navCatalog: 'Directory',
+        navMap: 'Map',
+        navAddClub: '+ Add Club',
+        navDataManager: 'Database & Export',
+        addClubBtn: 'Add Club',
+        heroBadge: 'Uzbekistan Sports Directory • Tashkent, Samarkand, Bukhara, Fergana, Andijan, Namangan, Nukus',
+        heroTitle: 'Find a fitness club, pool, kurash or boxing gym, or stadium in Uzbekistan',
+        heroSubtitle: 'Addresses, metro & district landmarks, ratings, amenities, reviews, and an interactive map with zero external API keys.',
+        searchPlaceholder: 'Club name, sport, district or metro...',
+        allCities: 'All Cities (UZ)',
+        searchBtn: 'Search',
+        mapProviderStatusTitle: 'Catalog Mode',
+        mapProviderDesc: 'Directory and interactive map run out of the box without Yandex or 2GIS API keys. Expand via form or JSON/CSV import.',
+        insertApiKeysBtn: 'Export & Import DB',
+        statOrgs: 'Organizations',
+        statRegions: 'Cities',
+        statLangs: 'Languages',
+        categoriesTitle: 'Sports & Organization Types',
+        resetFilters: 'Reset filters',
+        filterCity: 'City',
+        filterDistrict: 'District / Metro / Landmark',
+        filterRating: 'Minimum Rating',
+        filterPrice: 'Price Tier',
+        anyRating: 'Any rating',
+        anyPrice: 'Any tier',
+        priceBudget: 'Budget / Municipal',
+        priceMid: 'Mid-Range',
+        pricePremium: 'Premium / Arena',
+        amenityPool: 'Pool',
+        amenityParking: 'Parking',
+        catalogHeading: 'Sports Clubs & Organizations',
+        sortLabel: 'Sort by:',
+        sortRating: 'Highest Rated',
+        sortReviews: 'Most Reviewed',
+        sortName: 'Name (A–Z)',
+        adSidebarTitle: 'Nearby Sports Gear & Sections',
+        adSidebarDesc: 'Responsive Google AdSense slot tailored for sports & fitness traffic in Uzbekistan.',
+        adSetupLink: 'Setup AdSense',
+        popularSportsTitle: 'Popular Sports in Uzbekistan',
+        mapSectionTitle: 'Map of Sports Organizations in Uzbekistan',
+        mapSectionSubtitle: 'Click any marker to inspect details or open directions.',
+        keysBtn: 'Export / Import',
+        legendClub: 'Club / Section',
+        legendSelected: 'Selected Venue',
+        adFooterText: 'Bottom catalog ad slot: ready for responsive Google AdSense display or multiplex units.',
+        footerDesc: 'Independent directory of gyms, swimming pools, martial arts & kurash clubs, stadiums, and sports federations across Uzbekistan.',
+        addClubModalTitle: 'Add a Sports Club or Section',
+        fieldClubName: 'Organization Name *',
+        fieldCity: 'City *',
+        fieldCategory: 'Category *',
+        fieldDistrict: 'District / Metro / Landmark *',
+        fieldPhone: 'Phone',
+        fieldAddress: 'Street Address *',
+        fieldHours: 'Opening Hours',
+        fieldDescription: 'Description *',
+        cancelBtn: 'Cancel',
+        saveClubBtn: 'Save to Directory',
+        dataModalTitle: 'Database Manager: Export, Import & Batch Template',
+        dataModalDesc: 'No external map API keys required. Export your catalog to JSON/CSV, import ready organization lists, or insert a batch template.',
+        routeBtn: 'Directions',
+        detailsBtn: 'Details & Reviews',
+        reviewsTitle: 'Visitor Reviews',
+        addReviewTitle: 'Write a Review',
+        reviewAuthorPlaceholder: 'Your name',
+        reviewTextPlaceholder: 'Share feedback about equipment, coaches, or pool...',
+        reviewSubmitBtn: 'Post Review',
+        noResultsTitle: 'No venues match your filters',
+        noResultsDesc: 'Try changing your search query, selecting another city, or resetting filters.',
+        nativeAdTitle: 'Sponsored / Google AdSense In-Feed',
+        nativeAdDesc: 'In-feed ad placement inside the Uzbekistan sports clubs directory.',
+      },
+    };
+
+    /**
+     * Категории спортивных организаций
+     */
+    const CATEGORIES = [
+      { id: 'all', icon: '🏅', label: { ru: 'Все направления', uz: 'Barcha yo‘nalishlar', en: 'All Categories' } },
+      { id: 'fitness', icon: '🏋️', label: { ru: 'Фитнес и залы', uz: 'Fitnes va zallar', en: 'Fitness & Gyms' } },
+      { id: 'pool', icon: '🏊', label: { ru: 'Бассейны', uz: 'Basseynlar', en: 'Swimming Pools' } },
+      { id: 'martial', icon: '🥋', label: { ru: 'Кураш, бокс и ММА', uz: 'Kurash, boks va MMA', en: 'Kurash, Boxing & MMA' } },
+      { id: 'yoga', icon: '🧘', label: { ru: 'Йога, пилатес и танцы', uz: 'Yoga, pilates va raqs', en: 'Yoga, Pilates & Dance' } },
+      { id: 'kids', icon: '🧒', label: { ru: 'Детские школы', uz: 'Bolalar maktablari', en: 'Kids Sports Schools' } },
+      { id: 'stadiums', icon: '🏟️', label: { ru: 'Стадионы и федерации', uz: 'Stadionlar va federatsiyalar', en: 'Stadiums & Federations' } },
+    ];
+
+    /**
+     * Стартовый датасет спортивных организаций Узбекистана
+     * Координаты (lat/lng) реальные, а mapPos (x/y в %) заданы для встроенной карты-схемы РУз
+     */
+    const INITIAL_CLUBS = [
+      {
+        id: 'tash-lemonfit',
+        name: 'LEMONFIT ONE',
+        category: 'fitness',
+        city: 'Ташкент',
+        district: 'Юнусабадский р-н, м. Юнусабад',
+        address: 'массив Юнусабад, 17-й квартал, 7А',
+        phone: '+998 90 136-88-33',
+        hours: '06:30 – 23:00',
+        priceTier: 'mid',
+        priceLabel: 'от 450 000 сум / мес',
+        rating: 4.8,
+        hasPool: true,
+        hasParking: true,
+        lat: 41.3662,
+        lng: 69.2865,
+        mapPos: { x: 77.5, y: 31.5 },
+        tags: ['Тренажерный зал', 'Бассейн', 'Групповые', 'Детский фитнес'],
+        description: 'Современный фитнес-клуб на Юнусабаде с бассейном, просторным тренажерным залом, групповыми тренировками и персональными программами.',
+        reviews: [
+          { author: 'Азизбек Р.', rating: 5, date: '2026-10-12', text: 'Чистый зал, удобное расположение рядом с метро, утром комфортно заниматься.' },
+          { author: 'Дилноза М.', rating: 5, date: '2026-09-28', text: 'Хорошие групповые программы и приветливые тренеры.' },
+        ],
+      },
+      {
+        id: 'tash-kurash-assoc',
+        name: 'International Kurash Association & Секция Кураш',
+        category: 'martial',
+        city: 'Ташкент',
+        district: 'Шайхантахурский р-н, ул. Нурафшан',
+        address: 'обводная ул. Нурафшан, 70А',
+        phone: '+998 71 241-10-20',
+        hours: '08:00 – 21:00',
+        priceTier: 'budget',
+        priceLabel: 'от 250 000 сум / мес',
+        rating: 4.9,
+        hasPool: false,
+        hasParking: true,
+        lat: 41.3295,
+        lng: 69.2421,
+        mapPos: { x: 76.2, y: 34.0 },
+        tags: ['Кураш', 'Единоборства', 'Сборная', 'Детские секции'],
+        description: 'Спортивный комплекс и центр развития национального вида спорта кураш с подготовленными коврами, опытными наставниками и секциями для молодежи.',
+        reviews: [
+          { author: 'Шерзод К.', rating: 5, date: '2026-10-03', text: 'Сильная тренерская школа, отличная атмосфера для подготовки к соревнованиям.' },
+        ],
+      },
+      {
+        id: 'tash-yoshlik-complex',
+        name: 'Yoshlik — Спортивно-оздоровительный комплекс',
+        category: 'pool',
+        city: 'Ташкент',
+        district: 'Мирзо-Улугбекский р-н, ул. Аккурган',
+        address: 'ул. Аккурган, 16',
+        phone: '+998 71 268-44-49',
+        hours: '07:00 – 21:00',
+        priceTier: 'mid',
+        priceLabel: 'от 380 000 сум / мес',
+        rating: 4.6,
+        hasPool: true,
+        hasParking: true,
+        lat: 41.3188,
+        lng: 69.2974,
+        mapPos: { x: 78.6, y: 35.5 },
+        tags: ['Бассейн', 'Теннис', 'Тренажерный зал'],
+        description: 'Многофункциональный спортивно-оздоровительный комплекс с бассейном, теннисными кортами и залом силовых тренировок.',
+        reviews: [
+          { author: 'Рустам Т.', rating: 4.5, date: '2026-08-19', text: 'Удобный бассейн и просторная территория.' },
+        ],
+      },
+      {
+        id: 'tash-bunyodkor-stadium',
+        name: 'Стадион «Миллий» (Бунёдкор)',
+        category: 'stadiums',
+        city: 'Ташкент',
+        district: 'Чиланзарский р-н, м. Мирзо Улугбек',
+        address: 'проспект Бунёдкор, 57',
+        phone: '+998 71 230-90-00',
+        hours: '08:00 – 22:00',
+        priceTier: 'premium',
+        priceLabel: 'Арена / Матчи',
+        rating: 4.9,
+        hasPool: false,
+        hasParking: true,
+        lat: 41.2874,
+        lng: 69.2116,
+        mapPos: { x: 75.0, y: 37.2 },
+        tags: ['Футбол', 'Стадион', 'Академия', 'Матчи'],
+        description: 'Главный футбольный стадион Узбекистана на 34 000 зрителей с тренировочными полями и детской футбольной академией.',
+        reviews: [
+          { author: 'Зухра К.', rating: 4.8, date: '2026-09-25', text: 'Хорошие условия для детей в академии и внимательные тренеры.' },
+        ],
+      },
+      {
+        id: 'tash-befit-one',
+        name: 'BeFit One Tashkent',
+        category: 'fitness',
+        city: 'Ташкент',
+        district: 'Мирабадский р-н, ул. Нукусская',
+        address: 'ул. Нукусская, 73А',
+        phone: '+998 78 140-88-88',
+        hours: '06:00 – 23:30',
+        priceTier: 'premium',
+        priceLabel: 'Премиум абонемент',
+        rating: 4.9,
+        hasPool: true,
+        hasParking: true,
+        lat: 41.2932,
+        lng: 69.2748,
+        mapPos: { x: 77.8, y: 36.2 },
+        tags: ['Премиум фитнес', 'Бассейн', 'SPA', 'Кроссфит'],
+        description: 'Фитнес-клуб премиум-класса в центре Ташкента с 25-метровым бассейном, зоной единоборств, сайклингом и SPA.',
+        reviews: [
+          { author: 'Сардор В.', rating: 5, date: '2026-10-20', text: 'Лучшее оборудование в городе, отличный бассейн и сервис.' },
+        ],
+      },
+      {
+        id: 'tash-yoga-studio',
+        name: 'Shanti Yoga & Pilates Studio',
+        category: 'yoga',
+        city: 'Ташкент',
+        district: 'Яккасарайский р-н, ул. Шота Руставели',
+        address: 'ул. Шота Руставели, 22',
+        phone: '+998 93 512-34-10',
+        hours: '08:00 – 21:30',
+        priceTier: 'mid',
+        priceLabel: 'от 360 000 сум / мес',
+        rating: 4.8,
+        hasPool: false,
+        hasParking: true,
+        lat: 41.2889,
+        lng: 69.2571,
+        mapPos: { x: 76.5, y: 36.8 },
+        tags: ['Хатха-йога', 'Пилатес', 'Стретчинг', 'Здоровая спина'],
+        description: 'Уютная студия йоги, пилатеса и функциональной растяжки для начинающих и продолжающих в Ташкенте.',
+        reviews: [
+          { author: 'Нигора С.', rating: 4.9, date: '2026-10-11', text: 'Спокойная атмосфера, небольшие группы и внимательные инструкторы.' },
+        ],
+      },
+      {
+        id: 'sam-registan-fitness',
+        name: 'Registan Fitness & Spa Samarkand',
+        category: 'fitness',
+        city: 'Самарканд',
+        district: 'ул. Мирзо Улугбека, центр',
+        address: 'ул. Мирзо Улугбека, 84',
+        phone: '+998 66 234-55-12',
+        hours: '07:00 – 23:00',
+        priceTier: 'mid',
+        priceLabel: 'от 340 000 сум / мес',
+        rating: 4.8,
+        hasPool: true,
+        hasParking: true,
+        lat: 39.6621,
+        lng: 66.9485,
+        mapPos: { x: 61.5, y: 45.2 },
+        tags: ['Тренажерный зал', 'Бассейн', 'Фитнес', 'Сауна'],
+        description: 'Крупный фитнес-центр в Самарканде с тренажерным залом, крытым бассейном и залом групповых программ.',
+        reviews: [
+          { author: 'Джамшид Х.', rating: 4.8, date: '2026-10-08', text: 'Отличный зал в Самарканде, есть всё необходимое для силовых и кардио.' },
+        ],
+      },
+      {
+        id: 'sam-dinamo-school',
+        name: 'Самаркандская специализированная школа бокса и борьбы',
+        category: 'kids',
+        city: 'Самарканд',
+        district: 'ул. Университетский бульвар',
+        address: 'Университетский бульвар, 19',
+        phone: '+998 66 233-19-88',
+        hours: '08:00 – 20:30',
+        priceTier: 'budget',
+        priceLabel: 'от 150 000 сум / мес',
+        rating: 4.9,
+        hasPool: false,
+        hasParking: true,
+        lat: 39.6492,
+        lng: 66.9614,
+        mapPos: { x: 62.6, y: 46.8 },
+        tags: ['Бокс', 'Кураш', 'Детские группы', 'ОФП'],
+        description: 'Спортивная школа олимпийского резерва в Самарканде с секциями бокса, вольной борьбы и кураша для детей и подростков.',
+        reviews: [
+          { author: 'Фаррух Б.', rating: 5, date: '2026-09-30', text: 'Сильные тренеры с большим опытом, сын ходит с удовольствием.' },
+        ],
+      },
+      {
+        id: 'and-bobur-arena',
+        name: 'Спорткомплекс «Бобур Арена» и школа футбола',
+        category: 'kids',
+        city: 'Андижан',
+        district: 'проспект Бобура, центр',
+        address: 'проспект Бобура, 45',
+        phone: '+998 74 223-71-40',
+        hours: '07:30 – 22:00',
+        priceTier: 'budget',
+        priceLabel: 'от 200 000 сум / мес',
+        rating: 4.8,
+        hasPool: false,
+        hasParking: true,
+        lat: 40.7834,
+        lng: 72.3391,
+        mapPos: { x: 89.5, y: 59.8 },
+        tags: ['Футбол', 'Детская академия', 'Стадион', 'Легкая атлетика'],
+        description: 'Главный спортивный комплекс Андижана с футбольным полем, беговыми дорожками и детско-юношескими секциями.',
+        reviews: [
+          { author: 'Улугбек М.', rating: 4.8, date: '2026-10-15', text: 'Отличное поле и организация тренировок для юных футболистов.' },
+        ],
+      },
+      {
+        id: 'nam-navbahor-sport',
+        name: 'Наманганский центр водных видов спорта и фитнеса',
+        category: 'pool',
+        city: 'Наманган',
+        district: 'ул. Ислама Каримова',
+        address: 'ул. Ислама Каримова, 31',
+        phone: '+998 69 227-60-15',
+        hours: '07:00 – 21:30',
+        priceTier: 'mid',
+        priceLabel: 'от 260 000 сум / мес',
+        rating: 4.7,
+        hasPool: true,
+        hasParking: true,
+        lat: 41.0032,
+        lng: 71.6684,
+        mapPos: { x: 85.4, y: 33.8 },
+        tags: ['Бассейн 50м', 'Плавание', 'Детское плавание', 'Фитнес'],
+        description: 'Крытый плавательный бассейн в Намангане с дорожками для спортивного плавания, обучением детей и тренажерным залом.',
+        reviews: [
+          { author: 'Шахноза Т.', rating: 4.7, date: '2026-10-02', text: 'Теплая чистая вода и хорошие инструкторы по плаванию для детей.' },
+        ],
+      },
+      {
+        id: 'tash-humo-arena',
+        name: 'Humo Arena — Ледовый дворец и спорткомплекс',
+        category: 'stadiums',
+        city: 'Ташкент',
+        district: 'Чиланзарский р-н, ул. Афросиаб',
+        address: 'ул. Афросиаб, 12А',
+        phone: '+998 71 203-01-01',
+        hours: '09:00 – 23:00',
+        priceTier: 'premium',
+        priceLabel: 'от 120 000 сум / сеанс',
+        rating: 4.9,
+        hasPool: false,
+        hasParking: true,
+        lat: 41.3045,
+        lng: 69.2564,
+        mapPos: { x: 75.8, y: 35.8 },
+        tags: ['Хоккей', 'Фигурное катание', 'Массовое катание', 'Арена'],
+        description: 'Многофункциональный ледовый комплекс в Ташкенте с основной и тренировочной аренами, секциями хоккея и фигурного катания.',
+        reviews: [
+          { author: 'Тимур А.', rating: 5, date: '2026-10-18', text: 'Отличный лед, удобная парковка и насыщенное расписание сеансов.' },
+        ],
+      },
+      {
+        id: 'tash-tennis-olympic',
+        name: 'Республиканская школа тенниса (Олимпийский городок)',
+        category: 'stadiums',
+        city: 'Ташкент',
+        district: 'Яшнабадский р-н, Олимпийский городок',
+        address: 'ул. Паркентская, 199',
+        phone: '+998 71 268-19-20',
+        hours: '07:00 – 22:00',
+        priceTier: 'mid',
+        priceLabel: 'от 350 000 сум / мес',
+        rating: 4.8,
+        hasPool: false,
+        hasParking: true,
+        lat: 41.3248,
+        lng: 69.3452,
+        mapPos: { x: 80.2, y: 33.2 },
+        tags: ['Большой теннис', 'Корты', 'Детские группы', 'Сборная'],
+        description: 'Современные открытые и крытые теннисные корты в Ташкенте с подготовкой юных спортсменов и арендой кортов для любителей.',
+        reviews: [
+          { author: 'Камила Д.', rating: 5, date: '2026-10-05', text: 'Хорошее покрытие кортов и сильные тренеры по теннису.' },
+        ],
+      },
+      {
+        id: 'buk-swim-sitorai',
+        name: 'Бухара Aqua & Wellness Club',
+        category: 'pool',
+        city: 'Бухара',
+        district: 'р-н Ситораи Мохи-Хоса / центр',
+        address: 'ул. Бахауддина Накшбанди, 112',
+        phone: '+998 65 221-48-77',
+        hours: '07:00 – 22:00',
+        priceTier: 'mid',
+        priceLabel: 'от 300 000 сум / мес',
+        rating: 4.7,
+        hasPool: true,
+        hasParking: true,
+        lat: 39.7845,
+        lng: 64.4512,
+        mapPos: { x: 45.2, y: 46.4 },
+        tags: ['Бассейн', 'Сауна', 'Фитнес', 'Восстановление'],
+        description: 'Оздоровительный клуб в Бухаре с крытым бассейном, залом силовых тренировок и зоной восстановления.',
+        reviews: [
+          { author: 'Отабек Н.', rating: 4.7, date: '2026-09-12', text: 'Уютный бассейн и внимательный персонал.' },
+        ],
+      },
+      {
+        id: 'fer-kurash-school',
+        name: 'Ферганская школа кураша и дзюдо',
+        category: 'martial',
+        city: 'Фергана',
+        district: 'ул. Мустакиллик, Ферганская долина',
+        address: 'ул. Мустакиллик, 54',
+        phone: '+998 73 244-89-10',
+        hours: '08:00 – 20:30',
+        priceTier: 'budget',
+        priceLabel: 'от 180 000 сум / мес',
+        rating: 4.9,
+        hasPool: false,
+        hasParking: true,
+        lat: 40.3765,
+        lng: 71.7982,
+        mapPos: { x: 88.8, y: 46.2 },
+        tags: ['Кураш', 'Дзюдо', 'Самбо', 'Юниоры'],
+        description: 'Специализированная спортивная секция кураша и дзюдо в Фергане с подготовкой спортсменов разного возраста.',
+        reviews: [
+          { author: 'Исломбек Р.', rating: 5, date: '2026-10-14', text: 'Отличная база единоборств в Фергане.' },
+        ],
+      },
+      {
+        id: 'nuk-aral-sport',
+        name: 'Нукус Sport & Fitness Center (Каракалпакстан)',
+        category: 'fitness',
+        city: 'Нукус',
+        district: 'Центральный район, проспект А. Досназарова',
+        address: 'проспект А. Досназарова, 68',
+        phone: '+998 61 222-41-55',
+        hours: '07:00 – 22:00',
+        priceTier: 'budget',
+        priceLabel: 'от 240 000 сум / мес',
+        rating: 4.7,
+        hasPool: false,
+        hasParking: true,
+        lat: 42.4619,
+        lng: 59.6166,
+        mapPos: { x: 20.5, y: 36.5 },
+        tags: ['Тренажерный зал', 'Кроссфит', 'Единоборства', 'ОФП'],
+        description: 'Современный спортивный зал в Нукусе с силовым оборудованием, зоной функционального тренинга и секциями борьбы.',
+        reviews: [
+          { author: 'Азамат К.', rating: 4.7, date: '2026-10-09', text: 'Просторный зал и хорошее оборудование в Нукусе.' },
+        ],
+      },
+      {
+        id: 'nuk-stadium-turan',
+        name: 'Стадион «Туран» и секция легкой атлетики',
+        category: 'stadiums',
+        city: 'Нукус',
+        district: 'ул. Каракалпакстан, Нукус',
+        address: 'ул. Каракалпакстан, 24',
+        phone: '+998 61 222-18-04',
+        hours: '06:30 – 21:00',
+        priceTier: 'budget',
+        priceLabel: 'Муниципальный / Бесплатно и абонементы',
+        rating: 4.6,
+        hasPool: false,
+        hasParking: true,
+        lat: 42.4531,
+        lng: 59.6024,
+        mapPos: { x: 18.8, y: 38.8 },
+        tags: ['Стадион', 'Легкая атлетика', 'Бег', 'Футбол'],
+        description: 'Спортивный стадион и беговые дорожки в Нукусе для тренировок по легкой атлетике, футболу и утреннего бега.',
+        reviews: [
+          { author: 'Гулнора У.', rating: 4.6, date: '2026-09-17', text: 'Хорошие дорожки для бега по утрам.' },
+        ],
+      },
+    ];
+
+    /**
+     * Глобальное состояние приложения (без внешних API ключей карт)
+     */
+    let state = {
+      lang: 'ru',
+      clubs: [],
+      selectedCategory: 'all',
+      selectedClubId: null,
+    };
+
+    /**
+     * Инициализация приложения
+     */
+    function initApp() {
+      loadStateFromStorage();
+      setLanguage(state.lang);
+      updateStats();
+      injectCatalogStructuredData();
+    }
+
+    /**
+     * Загрузка сохраненных данных из localStorage
+     */
+    function loadStateFromStorage() {
+      try {
+        const savedLang = localStorage.getItem(STORAGE_KEYS.LANG);
+        if (savedLang && I18N[savedLang]) {
+          state.lang = savedLang;
+        }
+
+        const savedClubs = localStorage.getItem(STORAGE_KEYS.CLUBS);
+        if (savedClubs) {
+          const parsedClubs = JSON.parse(savedClubs);
+          if (Array.isArray(parsedClubs) && parsedClubs.length > 0) {
+            state.clubs = parsedClubs;
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Ошибка чтения localStorage:', err);
+      }
+      state.clubs = [...INITIAL_CLUBS];
+      persistClubs();
+    }
+
+    /**
+     * Сохранение списка клубов в localStorage и обновление SEO-разметки
+     */
+    function persistClubs() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CLUBS, JSON.stringify(state.clubs));
+      } catch (err) {
+        console.warn('Не удалось сохранить клубы:', err);
+      }
+      injectCatalogStructuredData();
+    }
+
+    /**
+     * Генерация микроразметки Schema.org (ItemList / SportsActivityLocation) для SEO и AdSense
+     */
+    function injectCatalogStructuredData() {
+      try {
+        const existing = document.getElementById('sportuz-schema-org');
+        if (existing) existing.remove();
+
+        const script = document.createElement('script');
+        script.id = 'sportuz-schema-org';
+        script.type = 'application/ld+json';
+        const schema = {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Каталог спортивных клубов и организаций Узбекистана — SportUz Guide',
+          numberOfItems: state.clubs.length,
+          itemListElement: state.clubs.slice(0, 20).map((club, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            item: {
+              '@type': 'SportsActivityLocation',
+              name: club.name,
+              address: {
+                '@type': 'PostalAddress',
+                addressCountry: 'UZ',
+                addressLocality: club.city,
+                streetAddress: club.address,
+              },
+              telephone: club.phone,
+              aggregateRating: {
+                '@type': 'AggregateRating',
+                ratingValue: Number(club.rating || 4.8).toFixed(1),
+                reviewCount: Math.max(1, (club.reviews || []).length),
+              },
+            },
+          })),
+        };
+        script.textContent = JSON.stringify(schema);
+        document.head.appendChild(script);
+      } catch (err) {
+        console.warn('Ошибка генерации Schema.org:', err);
+      }
+    }
+
+    /**
+     * Переключение языка интерфейса (RU / UZ / EN)
+     */
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      try {
+        localStorage.setItem(STORAGE_KEYS.LANG, lang);
+      } catch (err) {}
+
+      // Обновление активной кнопки языка
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-lang-btn') === lang;
+        btn.className = isActive
+          ? 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-white text-brand-ink shadow-xs'
+          : 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-brand-ink';
+      });
+
+      applyTranslations();
+      renderCategoryChips();
+      applyFilters();
+      renderMap();
+    }
+
+    /**
+     * Применение переводов ко всем элементам с атрибутом data-i18n
+     */
+    function applyTranslations() {
+      const dict = I18N[state.lang] || I18N.ru;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput && dict.searchPlaceholder) {
+        searchInput.placeholder = dict.searchPlaceholder;
+      }
+    }
+
+    /**
+     * Рендер кнопок-чипов направлений спорта
+     */
+    function renderCategoryChips() {
+      const container = document.getElementById('categoryChips');
+      if (!container) return;
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = state.selectedCategory === cat.id;
+        const label = cat.label[state.lang] || cat.label.ru;
+        const activeClasses = isActive
+          ? 'bg-brand-mint text-white border-brand-mint shadow-xs'
+          : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-brand-mint hover:bg-brand-mintLight/50';
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat.id}')"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition ${activeClasses}"
+          >
+            <span>${cat.icon}</span>
+            <span>${escapeHtml(label)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Выбор направления из чипа
+     */
+    function selectCategory(catId) {
+      state.selectedCategory = catId;
+      renderCategoryChips();
+      applyFilters();
+    }
+
+    /**
+     * Выбор направления и плавный переход к каталогу
+     */
+    function selectCategoryAndScroll(catId) {
+      selectCategory(catId);
+      scrollToCatalog();
+    }
+
+    function scrollToCatalog() {
+      const el = document.getElementById('catalog-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /**
+     * Синхронизация выпадающих списков города в Hero и в панели фильтров
+     */
+    function syncCitySelect(cityValue) {
+      const heroCity = document.getElementById('cityQuickSelect');
+      const filterCity = document.getElementById('filterCity');
+      if (heroCity) heroCity.value = cityValue;
+      if (filterCity) filterCity.value = cityValue;
+      applyFilters();
+    }
+
+    /**
+     * Сброс всех фильтров
+     */
+    function resetAllFilters() {
+      state.selectedCategory = 'all';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('cityQuickSelect').value = 'all';
+      document.getElementById('filterCity').value = 'all';
+      document.getElementById('filterDistrict').value = '';
+      document.getElementById('filterRating').value = '0';
+      document.getElementById('filterPrice').value = 'all';
+      document.getElementById('filterPool').checked = false;
+      document.getElementById('filterParking').checked = false;
+      document.getElementById('sortSelect').value = 'rating';
+      renderCategoryChips();
+      applyFilters();
+    }
+
+    /**
+     * Получение отфильтрованного и отсортированного списка клубов
+     */
+    function getFilteredClubs() {
+      const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      const city = document.getElementById('filterCity')?.value || 'all';
+      const district = (document.getElementById('filterDistrict')?.value || '').trim().toLowerCase();
+      const minRating = parseFloat(document.getElementById('filterRating')?.value || '0');
+      const priceTier = document.getElementById('filterPrice')?.value || 'all';
+      const requirePool = Boolean(document.getElementById('filterPool')?.checked);
+      const requireParking = Boolean(document.getElementById('filterParking')?.checked);
+      const sortBy = document.getElementById('sortSelect')?.value || 'rating';
+
+      const filtered = state.clubs.filter((club) => {
+        if (state.selectedCategory !== 'all' && club.category !== state.selectedCategory) {
+          return false;
+        }
+        if (city !== 'all' && club.city !== city) {
+          return false;
+        }
+        if (district) {
+          const hayDistrict = `${club.district} ${club.address} ${club.city}`.toLowerCase();
+          if (!hayDistrict.includes(district)) return false;
+        }
+        if (club.rating < minRating) {
+          return false;
+        }
+        if (priceTier !== 'all' && club.priceTier !== priceTier) {
+          return false;
+        }
+        if (requirePool && !club.hasPool) {
+          return false;
+        }
+        if (requireParking && !club.hasParking) {
+          return false;
+        }
+        if (q) {
+          const haystack = [
+            club.name,
+            club.city,
+            club.district,
+            club.address,
+            club.description,
+            ...(club.tags || []),
+          ].join(' ').toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortBy === 'reviews') {
+          return (b.reviews?.length || 0) - (a.reviews?.length || 0);
+        }
+        if (sortBy === 'name') {
+          return a.name.localeCompare(b.name, 'ru');
+        }
+        return b.rating - a.rating;
+      });
+
+      return filtered;
+    }
+
+    /**
+     * Отрисовка карточек каталога + встроенного слота Google AdSense
+     */
+    function applyFilters() {
+      const clubs = getFilteredClubs();
+      const container = document.getElementById('clubsListContainer');
+      const countText = document.getElementById('resultsCountText');
+      const dict = I18N[state.lang] || I18N.ru;
+
+      if (countText) {
+        countText.textContent = `${clubs.length} ${dict.statOrgs.toLowerCase()}`;
+      }
+
+      if (!container) return;
+
+      if (clubs.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+            <div class="text-3xl">🔍</div>
+            <h3 class="text-base font-bold text-brand-ink">${escapeHtml(dict.noResultsTitle)}</h3>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">${escapeHtml(dict.noResultsDesc)}</p>
+            <button type="button" onclick="resetAllFilters()" class="mt-3 px-4 py-2 rounded-xl bg-brand-mint text-white text-xs font-semibold hover:bg-brand-mintDark transition">
+              ${escapeHtml(dict.resetFilters)}
+            </button>
+          </div>
+        `;
+        renderMapMarkers(clubs);
+        return;
+      }
+
+      let html = '';
+      clubs.forEach((club, index) => {
+        const catObj = CATEGORIES.find((c) => c.id === club.category) || CATEGORIES[0];
+        const catLabel = catObj.label[state.lang] || catObj.label.ru;
+        const isSelected = state.selectedClubId === club.id;
+        const reviewsCount = club.reviews ? club.reviews.length : 0;
+
+        html += `
+          <article class="bg-white rounded-2xl border ${isSelected ? 'border-brand-coral ring-2 ring-brand-coral/25' : 'border-slate-200 hover:border-brand-mint'} p-4 sm:p-5 shadow-xs transition">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-brand-mintLight text-brand-mintDark text-xs font-semibold">
+                    <span>${catObj.icon}</span>
+                    <span>${escapeHtml(catLabel)}</span>
+                  </span>
+                  <span class="text-xs font-semibold text-slate-500">📍 ${escapeHtml(club.city)} • ${escapeHtml(club.district)}</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-bold text-brand-ink hover:text-brand-mintDark cursor-pointer transition" onclick="openClubModal('${club.id}')">
+                  ${escapeHtml(club.name)}
+                </h3>
+                <p class="text-xs text-slate-500">${escapeHtml(club.address)} • 🕒 ${escapeHtml(club.hours || '07:00 – 22:00')}</p>
+              </div>
+
+              <div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-1 shrink-0">
+                <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm font-extrabold">
+                  <span>★</span>
+                  <span>${Number(club.rating).toFixed(1)}</span>
+                </div>
+                <span class="text-[11px] text-slate-500">${reviewsCount} отз.</span>
+                <span class="text-xs font-bold text-brand-coralDark">${escapeHtml(club.priceLabel || '')}</span>
+              </div>
+            </div>
+
+            <p class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">
+              ${escapeHtml(club.description)}
+            </p>
+
+            <!-- Теги и удобства -->
+            <div class="mt-3 flex flex-wrap items-center gap-1.5">
+              ${(club.tags || []).slice(0, 4).map((t) => `
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-medium">${escapeHtml(t)}</span>
+              `).join('')}
+              ${club.hasPool ? `<span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-semibold">🏊 ${escapeHtml(dict.amenityPool)}</span>` : ''}
+              ${club.hasParking ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">🅿️ ${escapeHtml(dict.amenityParking)}</span>` : ''}
+            </div>
+
+            <!-- Действия -->
+            <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="openClubModal('${club.id}')" class="px-4 py-2 rounded-xl bg-brand-mint hover:bg-brand-mintDark text-white text-xs font-semibold transition">
+                  ${escapeHtml(dict.detailsBtn)}
+                </button>
+                <button type="button" onclick="focusClubOnMap('${club.id}')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                  ${escapeHtml(dict.navMap)}
+                </button>
+              </div>
+              <button type="button" onclick="openRouteForClub('${club.id}')" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl border border-orange-200 bg-brand-coralLight hover:bg-orange-100 text-brand-coralDark text-xs font-semibold transition">
+                <span>🧭</span>
+                <span>${escapeHtml(dict.routeBtn)}</span>
+              </button>
+            </div>
+          </article>
+        `;
+
+        // Нативный слот Google AdSense в ленте каталога после каждых 4 карточек
+        if ((index + 1) % 4 === 0 && index + 1 < clubs.length) {
+          html += `
+            <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-4 flex flex-col sm:flex-row items-center justify-between gap-3" data-ad-slot="in_feed_native">
+              <div class="flex items-center gap-3">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded bg-slate-100 text-slate-600 shrink-0">${escapeHtml(dict.adLabel)}</span>
+                <div>
+                  <div class="text-xs sm:text-sm font-bold text-brand-ink">${escapeHtml(dict.nativeAdTitle)}</div>
+                  <div class="text-xs text-slate-500">${escapeHtml(dict.nativeAdDesc)}</div>
+                </div>
+              </div>
+              <button type="button" onclick="openAdGuideModal()" class="text-xs font-semibold text-brand-mintDark hover:underline shrink-0">${escapeHtml(dict.adConfigureBtn)}</button>
+            </div>
+          `;
+        }
+      });
+
+      container.innerHTML = html;
+      renderMapMarkers(clubs);
+    }
+
+    /**
+     * Обновление счетчиков в Hero-блоке
+     */
+    function updateStats() {
+      const el = document.getElementById('statTotalClubs');
+      if (el) el.textContent = String(state.clubs.length);
+    }
+
+    /**
+     * Отрисовка автономной карты Узбекистана
+     */
+    function renderMap() {
+      const clubs = getFilteredClubs();
+      renderMapMarkers(clubs);
+    }
+
+    /**
+     * Отрисовка меток клубов на интерактивной карте-схеме Узбекистана
+     */
+    function renderMapMarkers(clubs) {
+      const markersLayer = document.getElementById('mapMarkersLayer');
+      const summaryEl = document.getElementById('mapSelectedClubSummary');
+      if (!markersLayer) return;
+
+      if (!Array.isArray(clubs) || clubs.length === 0) {
+        markersLayer.innerHTML = '';
+        if (summaryEl) summaryEl.textContent = '';
+        return;
+      }
+
+      const cityDefaultPos = {
+        'Ташкент': { x: 77.2, y: 34.5 },
+        'Самарканд': { x: 61.5, y: 45.5 },
+        'Бухара': { x: 43.5, y: 48.0 },
+        'Фергана': { x: 87.5, y: 47.5 },
+        'Андижан': { x: 89.5, y: 59.5 },
+        'Наманган': { x: 85.5, y: 33.5 },
+        'Нукус': { x: 20.5, y: 36.5 },
+      };
+
+      markersLayer.innerHTML = clubs.map((club, idx) => {
+        const base = cityDefaultPos[club.city] || cityDefaultPos['Ташкент'];
+        const x = club.mapPos && typeof club.mapPos.x === 'number'
+          ? club.mapPos.x
+          : Math.min(93, Math.max(8, base.x + ((idx % 4) - 1.5) * 1.4));
+        const y = club.mapPos && typeof club.mapPos.y === 'number'
+          ? club.mapPos.y
+          : Math.min(82, Math.max(15, base.y + ((idx % 3) - 1) * 1.4));
+        const isSelected = state.selectedClubId === club.id;
+        const pinColor = isSelected ? 'bg-brand-coral marker-active z-20' : 'bg-brand-mint hover:bg-brand-mintDark z-10';
+
+        return `
+          <button
+            type="button"
+            title="${escapeHtml(club.name)} (${escapeHtml(club.city)})"
+            onclick="handleMapPinClick('${club.id}')"
+            style="left: ${x}%; top: ${y}%;"
+            class="absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-white text-[11px] font-bold shadow-md border-2 border-white transition cursor-pointer whitespace-nowrap ${pinColor}"
+          >
+            <span>★ ${Number(club.rating).toFixed(1)}</span>
+            <span class="hidden md:inline ml-1">${escapeHtml(club.name.split(' ')[0])}</span>
+          </button>
+        `;
+      }).join('');
+
+      if (summaryEl) {
+        const activeClub = clubs.find((c) => c.id === state.selectedClubId) || clubs[0];
+        summaryEl.textContent = `${activeClub.name} — ${activeClub.city}, ${activeClub.district}`;
+      }
+    }
+
+    /**
+     * Клик по метке на карте: выделяет клуб и открывает карточку
+     */
+    function handleMapPinClick(clubId) {
+      state.selectedClubId = clubId;
+      applyFilters();
+      openClubModal(clubId);
+    }
+
+    /**
+     * Прокрутка к карте и выделение выбранного клуба
+     */
+    function focusClubOnMap(clubId) {
+      state.selectedClubId = clubId;
+      applyFilters();
+      const mapEl = document.getElementById('map-section');
+      if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const club = state.clubs.find((c) => c.id === clubId);
+      if (club) {
+        showToast(`${club.name} (${club.city}) отмечен на карте.`);
+      }
+    }
+
+    /**
+     * Открытие маршрута в Яндекс Картах или 2GIS по координатам / адресу
+     */
+    function openRouteForClub(clubId) {
+      const club = state.clubs.find((c) => c.id === clubId);
+      if (!club) return;
+      const query = encodeURIComponent(`${club.city}, ${club.address}, ${club.name}`);
+      const url = `https://yandex.ru/maps/?text=${query}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    /**
+     * Открытие модального окна с подробной информацией и отзывами клуба
+     */
+    function openClubModal(clubId) {
+      const club = state.clubs.find((c) => c.id === clubId);
+      const modalContent = document.getElementById('clubModalContent');
+      if (!club || !modalContent) return;
+
+      state.selectedClubId = club.id;
+      const dict = I18N[state.lang] || I18N.ru;
+      const catObj = CATEGORIES.find((c) => c.id === club.category) || CATEGORIES[0];
+      const catLabel = catObj.label[state.lang] || catObj.label.ru;
+      const reviews = Array.isArray(club.reviews) ? club.reviews : [];
+
+      modalContent.innerHTML = `
+        <div class="p-5 sm:p-6 space-y-5">
+          <div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-brand-mintLight text-brand-mintDark text-xs font-semibold">
+                  <span>${catObj.icon}</span>
+                  <span>${escapeHtml(catLabel)}</span>
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-extrabold">
+                  ★ ${Number(club.rating).toFixed(1)}
+                </span>
+                <span class="text-xs font-bold text-brand-coralDark">${escapeHtml(club.priceLabel || '')}</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-brand-ink">${escapeHtml(club.name)}</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">📍 ${escapeHtml(club.city)}, ${escapeHtml(club.district)} — ${escapeHtml(club.address)}</p>
+            </div>
+            <button type="button" onclick="closeModal('clubModal')" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
+          </div>
+
+          <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(club.description)}</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
+            <div>
+              <span class="text-slate-400 block font-medium">${escapeHtml(dict.fieldHours)}</span>
+              <span class="font-bold text-slate-800">${escapeHtml(club.hours || '07:00 – 22:00')}</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block font-medium">${escapeHtml(dict.fieldPhone)}</span>
+              <span class="font-bold text-slate-800">${escapeHtml(club.phone || '—')}</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block font-medium">Удобства</span>
+              <span class="font-bold text-slate-800">
+                ${club.hasPool ? `🏊 ${escapeHtml(dict.amenityPool)} ` : ''}
+                ${club.hasParking ? `🅿️ ${escapeHtml(dict.amenityParking)}` : ''}
+                ${!club.hasPool && !club.hasParking ? 'Базовые' : ''}
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openRouteForClub('${club.id}')" class="px-4 py-2 rounded-xl bg-brand-coral hover:bg-brand-coralDark text-white text-xs font-semibold transition">
+              🧭 ${escapeHtml(dict.routeBtn)}
+            </button>
+            <button type="button" onclick="closeModal('clubModal'); focusClubOnMap('${club.id}');" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+              🗺️ ${escapeHtml(dict.navMap)}
+            </button>
+          </div>
+
+          <!-- Отзывы -->
+          <div class="pt-4 border-t border-slate-100 space-y-4">
+            <h4 class="text-sm font-bold text-brand-ink">${escapeHtml(dict.reviewsTitle)} (${reviews.length})</h4>
+            <div class="space-y-2.5 max-h-56 overflow-y-auto pr-1">
+              ${reviews.length > 0 ? reviews.map((rev) => `
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-xs space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-slate-800">${escapeHtml(rev.author)}</span>
+                    <span class="text-amber-600 font-bold">★ ${Number(rev.rating || 5).toFixed(1)} • ${escapeHtml(rev.date || '')}</span>
+                  </div>
+                  <p class="text-slate-600 leading-relaxed">${escapeHtml(rev.text)}</p>
+                </div>
+              `).join('') : '<p class="text-xs text-slate-400">Отзывов пока нет — станьте первым.</p>'}
+            </div>
+
+            <form onsubmit="handleAddReview(event, '${club.id}')" class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2.5">
+              <div class="text-xs font-bold text-slate-700">${escapeHtml(dict.addReviewTitle)}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <input id="reviewAuthorInput" type="text" required placeholder="${escapeHtml(dict.reviewAuthorPlaceholder)}" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-brand-mint" />
+                <select id="reviewRatingSelect" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-mint">
+                  <option value="5">5.0 ★</option>
+                  <option value="4.8">4.8 ★</option>
+                  <option value="4.5">4.5 ★</option>
+                  <option value="4.0">4.0 ★</option>
+                  <option value="3.5">3.5 ★</option>
+                </select>
+              </div>
+              <textarea id="reviewTextInput" rows="2" required placeholder="${escapeHtml(dict.reviewTextPlaceholder)}" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-brand-mint"></textarea>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-brand-mint hover:bg-brand-mintDark text-white text-xs font-semibold transition">
+                ${escapeHtml(dict.reviewSubmitBtn)}
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+
+      openModal('clubModal');
+    }
+
+    /**
+     * Добавление нового отзыва к клубу
+     */
+    function handleAddReview(event, clubId) {
+      event.preventDefault();
+      const authorEl = document.getElementById('reviewAuthorInput');
+      const ratingEl = document.getElementById('reviewRatingSelect');
+      const textEl = document.getElementById('reviewTextInput');
+      if (!authorEl || !textEl) return;
+
+      const author = authorEl.value.trim();
+      const text = textEl.value.trim();
+      const ratingVal = parseFloat(ratingEl?.value || '5');
+      if (!author || !text) return;
+
+      const club = state.clubs.find((c) => c.id === clubId);
+      if (!club) return;
+
+      if (!Array.isArray(club.reviews)) club.reviews = [];
+      club.reviews.unshift({
+        author,
+        rating: ratingVal,
+        date: new Date().toISOString().slice(0, 10),
+        text,
+      });
+
+      // Пересчет среднего рейтинга на основе отзывов
+      const sum = club.reviews.reduce((acc, r) => acc + (parseFloat(r.rating) || 5), 0);
+      club.rating = Number((sum / club.reviews.length).toFixed(1));
+
+      persistClubs();
+      applyFilters();
+      openClubModal(clubId);
+      showToast('Отзыв успешно опубликован.');
+    }
+
+    /**
+     * Открытие модального окна добавления клуба
+     */
+    function openAddClubModal() {
+      openModal('addClubModal');
+    }
+
+    /**
+     * Обработка формы добавления нового клуба
+     */
+    function handleAddClubSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('newClubName')?.value.trim();
+      const city = document.getElementById('newClubCity')?.value || 'Ташкент';
+      const category = document.getElementById('newClubCategory')?.value || 'fitness';
+      const district = document.getElementById('newClubDistrict')?.value.trim();
+      const phone = document.getElementById('newClubPhone')?.value.trim() || '+998 90 000-00-00';
+      const address = document.getElementById('newClubAddress')?.value.trim();
+      const hours = document.getElementById('newClubHours')?.value.trim() || '07:00 – 22:00';
+      const priceTier = document.getElementById('newClubPrice')?.value || 'mid';
+      const hasPool = Boolean(document.getElementById('newClubPool')?.checked);
+      const hasParking = Boolean(document.getElementById('newClubParking')?.checked);
+      const description = document.getElementById('newClubDesc')?.value.trim();
+
+      if (!name || !district || !address || !description) return;
+
+      const cityDefaultPos = {
+        'Ташкент': { x: 77.2, y: 34.5, lat: 41.2995, lng: 69.2401 },
+        'Самарканд': { x: 61.5, y: 45.5, lat: 39.6542, lng: 66.9597 },
+        'Бухара': { x: 43.5, y: 48.0, lat: 39.7681, lng: 64.4239 },
+        'Фергана': { x: 87.5, y: 47.5, lat: 40.3842, lng: 71.7843 },
+        'Андижан': { x: 89.5, y: 59.5, lat: 40.7821, lng: 72.3442 },
+        'Наманган': { x: 85.5, y: 33.5, lat: 41.0011, lng: 71.6725 },
+        'Нукус': { x: 20.5, y: 36.5, lat: 42.4619, lng: 59.6166 },
+      };
+
+      const basePos = cityDefaultPos[city] || cityDefaultPos['Ташкент'];
+      const offset = (state.clubs.length % 5) * 1.1 - 2.2;
+      const priceLabels = {
+        budget: 'от 220 000 сум / мес',
+        mid: 'от 400 000 сум / мес',
+        premium: 'Премиум абонемент',
+      };
+
+      const newClub = {
+        id: `club-${Date.now()}`,
+        name,
+        category,
+        city,
+        district,
+        address,
+        phone,
+        hours,
+        priceTier,
+        priceLabel: priceLabels[priceTier] || 'По запросу',
+        rating: 4.8,
+        hasPool,
+        hasParking,
+        lat: basePos.lat,
+        lng: basePos.lng,
+        mapPos: { x: basePos.x + offset, y: basePos.y + (offset * 0.5) },
+        tags: [city, hasPool ? 'Бассейн' : 'Секция'],
+        description,
+        reviews: [],
+      };
+
+      state.clubs.unshift(newClub);
+      state.selectedClubId = newClub.id;
+      persistClubs();
+      updateStats();
+      applyFilters();
+      document.getElementById('addClubForm')?.reset();
+      closeModal('addClubModal');
+      showToast(`Клуб «${name}» добавлен в каталог.`);
+    }
+
+    /**
+     * Открытие модального окна инструкции Google AdSense
+     */
+    function openAdGuideModal() {
+      openModal('adGuideModal');
+    }
+
+    /**
+     * Открытие модального окна управления базой данных (экспорт / импорт)
+     */
+    function openDataManagerModal() {
+      const statusEl = document.getElementById('dataManagerStatus');
+      if (statusEl) {
+        statusEl.classList.add('hidden');
+        statusEl.textContent = '';
+      }
+      openModal('dataManagerModal');
+    }
+
+    /**
+     * Отображение статуса внутри модального окна управления базой
+     */
+    function setDataManagerStatus(message, isError = false) {
+      const statusEl = document.getElementById('dataManagerStatus');
+      if (!statusEl) return;
+      statusEl.textContent = message;
+      statusEl.className = isError
+        ? 'mt-3 p-3 rounded-xl text-xs font-medium bg-red-50 text-red-700 border border-red-200'
+        : 'mt-3 p-3 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+      statusEl.classList.remove('hidden');
+    }
+
+    /**
+     * Экспорт текущего каталога в JSON-файл
+     */
+    function exportClubsJson() {
+      try {
+        const dataStr = JSON.stringify(state.clubs, null, 2);
+        const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `sportuz-clubs-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        setDataManagerStatus(`Выгружено организаций в JSON: ${state.clubs.length}.`);
+      } catch (err) {
+        setDataManagerStatus('Не удалось сформировать JSON-файл.', true);
+      }
+    }
+
+    /**
+     * Экспорт текущего каталога в CSV-файл для Excel / Google Таблиц
+     */
+    function exportClubsCsv() {
+      try {
+        const headers = ['id', 'name', 'city', 'category', 'district', 'address', 'phone', 'hours', 'priceLabel', 'rating', 'hasPool', 'hasParking'];
+        const rows = state.clubs.map((c) =>
+          headers.map((key) => `"${String(c[key] ?? '').replace(/"/g, '""')}"`).join(',')
+        );
+        const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `sportuz-clubs-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        setDataManagerStatus(`Выгружено организаций в CSV: ${state.clubs.length}.`);
+      } catch (err) {
+        setDataManagerStatus('Не удалось сформировать CSV-файл.', true);
+      }
+    }
+
+    /**
+     * Вставка готового шаблона новых клубов Узбекистана в поле импорта
+     */
+    function insertSampleBatchTemplate() {
+      const textarea = document.getElementById('importJsonTextarea');
+      if (!textarea) return;
+      const sampleBatch = [
+        {
+          name: 'Chempion Gym & CrossFit',
+          city: 'Ташкент',
+          category: 'fitness',
+          district: 'Сергелийский р-н, м. Бекат-3',
+          address: 'ул. Янги Сергели, 14',
+          phone: '+998 90 445-12-90',
+          hours: '07:00 – 23:00',
+          priceTier: 'budget',
+          priceLabel: 'от 290 000 сум / мес',
+          rating: 4.7,
+          hasPool: false,
+          hasParking: true,
+          tags: ['Тренажерный зал', 'Кроссфит', 'Бокс'],
+          description: 'Просторный тренажерный зал и зона функционального тренинга в Сергелийском районе.'
+        },
+        {
+          name: 'Bukhara Kurash & Judo Academy',
+          city: 'Бухара',
+          category: 'martial',
+          district: 'ул. Ибн Сино',
+          address: 'ул. Ибн Сино, 42',
+          phone: '+998 65 224-11-30',
+          hours: '08:00 – 21:00',
+          priceTier: 'budget',
+          priceLabel: 'от 170 000 сум / мес',
+          rating: 4.9,
+          hasPool: false,
+          hasParking: true,
+          tags: ['Кураш', 'Дзюдо', 'Самбо', 'Дети'],
+          description: 'Академия национальной борьбы кураш и дзюдо в Бухаре для детей и взрослых спортсменов.'
+        }
+      ];
+      textarea.value = JSON.stringify(sampleBatch, null, 2);
+      setDataManagerStatus('Шаблон из 2 организаций вставлен. Нажмите «Импортировать организации».');
+    }
+
+    /**
+     * Импорт списка организаций из JSON в текстовом поле
+     */
+    function importClubsFromTextarea() {
+      const textarea = document.getElementById('importJsonTextarea');
+      if (!textarea || !textarea.value.trim()) {
+        setDataManagerStatus('Вставьте JSON-массив организаций перед импортом.', true);
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(textarea.value.trim());
+        const items = Array.isArray(parsed) ? parsed : [parsed];
+        if (items.length === 0) {
+          setDataManagerStatus('Список организаций пуст.', true);
+          return;
+        }
+
+        const cityDefaultPos = {
+          'Ташкент': { x: 77.2, y: 34.5, lat: 41.2995, lng: 69.2401 },
+          'Самарканд': { x: 61.5, y: 45.5, lat: 39.6542, lng: 66.9597 },
+          'Бухара': { x: 43.5, y: 48.0, lat: 39.7681, lng: 64.4239 },
+          'Фергана': { x: 87.5, y: 47.5, lat: 40.3842, lng: 71.7843 },
+          'Андижан': { x: 89.5, y: 59.5, lat: 40.7821, lng: 72.3442 },
+          'Наманган': { x: 85.5, y: 33.5, lat: 41.0011, lng: 71.6725 },
+          'Нукус': { x: 20.5, y: 36.5, lat: 42.4619, lng: 59.6166 },
+        };
+
+        let addedCount = 0;
+        items.forEach((raw, idx) => {
+          if (!raw || !raw.name) return;
+          const city = raw.city || 'Ташкент';
+          const basePos = cityDefaultPos[city] || cityDefaultPos['Ташкент'];
+          const offset = ((state.clubs.length + idx) % 5) * 0.9 - 1.8;
+
+          state.clubs.unshift({
+            id: raw.id || `import-${Date.now()}-${idx}`,
+            name: String(raw.name).trim(),
+            category: raw.category || 'fitness',
+            city,
+            district: raw.district || city,
+            address: raw.address || 'Адрес уточняется',
+            phone: raw.phone || '+998 90 000-00-00',
+            hours: raw.hours || '07:00 – 22:00',
+            priceTier: raw.priceTier || 'mid',
+            priceLabel: raw.priceLabel || 'от 300 000 сум / мес',
+            rating: Math.min(5, Math.max(1, parseFloat(raw.rating) || 4.7)),
+            hasPool: Boolean(raw.hasPool),
+            hasParking: raw.hasParking !== false,
+            lat: Number(raw.lat) || basePos.lat,
+            lng: Number(raw.lng) || basePos.lng,
+            mapPos: raw.mapPos || { x: basePos.x + offset, y: basePos.y + offset * 0.4 },
+            tags: Array.isArray(raw.tags) ? raw.tags : [city],
+            description: raw.description || `Спортивная организация в городе ${city}.`,
+            reviews: Array.isArray(raw.reviews) ? raw.reviews : [],
+          });
+          addedCount += 1;
+        });
+
+        if (addedCount === 0) {
+          setDataManagerStatus('Не найдено корректных объектов с полем "name".', true);
+          return;
+        }
+
+        persistClubs();
+        updateStats();
+        applyFilters();
+        textarea.value = '';
+        setDataManagerStatus(`Успешно импортировано организаций: ${addedCount}.`);
+        showToast(`Добавлено организаций: ${addedCount}`);
+      } catch (err) {
+        setDataManagerStatus(`Ошибка синтаксиса JSON: ${err.message}`, true);
+      }
+    }
+
+    /**
+     * Восстановление стартовой базы спортивных клубов Узбекистана
+     */
+    function resetDefaultDatabase() {
+      state.clubs = [...INITIAL_CLUBS];
+      state.selectedClubId = null;
+      persistClubs();
+      updateStats();
+      applyFilters();
+      setDataManagerStatus(`Стартовая база восстановлена (${state.clubs.length} организаций).`);
+      showToast('Стартовая база каталога восстановлена.');
+    }
+
+    /**
+     * Вспомогательные функции работы с модальными окнами, уведомлениями и экранированием HTML
+     */
+    function openModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.remove('hidden');
+    }
+
+    function closeModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.add('hidden');
+    }
+
+    function closeModalOnBackdrop(event, modalId) {
+      if (event.target && event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      if (!banner || !msgEl) return;
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3200);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Запуск приложения после загрузки DOM
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
